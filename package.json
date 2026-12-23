@@ -1,0 +1,1 @@
+{"name":"cr-wrapped","private":true,"scripts":{"start":"node server.js"},"engines":{"node":">=18"}}

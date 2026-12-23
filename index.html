@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clash Royale Wrapped 2026</title>
+<meta name="claude:search" content="A Russian-language fan-made year-in-review for Clash Royale, in the style of Spotify Wrapped. Enter a player tag, watch a 15-slide story and get a player card. All statistics are demo data.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;900&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120a2e;--ink:#fff;--dim:#c9c0f0;--gold:#ffc83d;--violet:#7b2ff7;--blue:#1d6bff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.45 Onest,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,.big{font-family:Unbounded,system-ui,sans-serif;font-weight:900;line-height:1.02;overflow-wrap:anywhere}
+.view{display:none;min-height:100%;max-width:480px;margin:auto;padding:20px;flex-direction:column;gap:16px}
+.view.on{display:flex;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:scale(.97)}}
+.demo{position:fixed;z-index:9;right:12px;top:calc(env(safe-area-inset-top,0px) + 8px);background:var(--gold);color:#201000;font:900 11px Unbounded,sans-serif;padding:5px 9px;border-radius:6px}
+#home{background:radial-gradient(circle at 80% 15%,#7b2ff799,transparent 55%),radial-gradient(circle at 0 70%,#1d6bff77,transparent 55%);text-align:center;justify-content:center}
+h1{font-size:clamp(34px,11.5vw,56px)}
+h1 span{display:block;color:var(--gold)}
+.art{width:100%;max-height:32vh}
+.float{animation:float 3.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+input,button{font:600 17px Onest,system-ui,sans-serif;border-radius:16px;border:0;padding:15px;width:100%}
+input{background:#ffffff17;color:#fff;border:2px solid #ffffff40;text-align:center;text-transform:uppercase}
+button{background:var(--gold);color:#201000;cursor:pointer}
+button:active{transform:scale(.97)}
+button.ghost{background:#ffffff1f;color:#fff}
+:focus-visible{outline:3px solid #6fd6ff;outline-offset:2px}
+.err{color:#ffb4c0;min-height:1.4em}
+small{color:var(--dim)}
+#load{justify-content:center;align-items:center;text-align:center}
+.big{font-size:clamp(48px,18vw,88px)}
+meter,progress{width:100%;accent-color:var(--gold)}
+#story{height:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;max-width:none;transition:background .6s}
+#story>*{width:100%;max-width:440px;margin-inline:auto}
+.bars{display:flex;gap:3px;margin-top:26px}
+.bars i{flex:1;height:4px;background:#ffffff40;border-radius:2px;overflow:hidden}
+.bars i.done{background:#fff}
+.bars i.now::after{content:"";display:block;height:100%;background:#fff;animation:fill 7s linear forwards}
+.paused i.now::after{animation-play-state:paused}
+@keyframes fill{from{width:0}}
+#slide{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:18px}
+#slide>:first-child{margin-top:auto}#slide>:last-child{margin-bottom:auto}
+#slide>*{flex-shrink:0;animation:up .65s cubic-bezier(.2,.8,.2,1) both}
+#slide>:nth-child(2){animation-delay:.15s}#slide>:nth-child(n+3){animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(34px)}}
+h2{font-size:clamp(23px,7vw,32px)}
+#slide p{font-size:19px}
+.gold{color:var(--gold)}
+.chart{display:flex;align-items:flex-end;gap:5px;height:150px}
+.chart b{flex:1;border-radius:5px 5px 0 0;background:#ffffff55;font:600 11px Onest;text-align:center;display:flex;justify-content:center;align-items:flex-end}
+.chart b.top{background:var(--gold);color:#201000}
+ol{list-style:none;padding:0;display:grid;gap:10px}
+li{display:flex;justify-content:space-between;gap:12px;background:#0000003d;padding:14px 16px;border-radius:14px}
+.row{display:flex;gap:10px}
+#card{justify-content:center;background:radial-gradient(circle at 50% 0,#7b2ff7aa,transparent 65%)}
+.pc{border:3px solid var(--gold);border-radius:28px;padding:24px;background:linear-gradient(160deg,#3b147a,#132a78 60%,#120a2e);box-shadow:0 0 50px #7b2ff777;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.grid div{background:#ffffff14;border-radius:14px;padding:12px}
+.grid b{display:block;font:900 24px Unbounded,sans-serif;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">DEMO</div>
+
+<main class="view on" id="home">
+ <h1>CLASH ROYALE <span>WRAPPED 2026</span></h1>
+ <svg class="art" viewBox="0 0 320 210" role="img" aria-label="Крепостные башни, река и золотая корона">
+  <path d="M0 165q80-18 160 0t160 0v45H0z" fill="#1d6bff" opacity=".7"/>
+  <g fill="#6c4bd1"><path d="M22 90h12v12h10V90h14v12h10V90h12v90H22zM240 90h12v12h10V90h14v12h10V90h12v90h-58z"/></g>
+  <path d="M40 180v-30a11 11 0 0 1 22 0v30M258 180v-30a11 11 0 0 1 22 0v30" fill="#2a1760"/>
+  <path d="M51 90V60l26 9-26 9M269 90V60l-26 9 26 9" stroke="#fff" stroke-width="3" fill="#ff5d73"/>
+  <g class="float"><path d="M100 130L88 55l42 33 30-58 30 58 42-33-12 75z" fill="#ffc83d"/><path d="M100 138h120v18H100z" fill="#e69b00"/><circle cx="160" cy="107" r="13" fill="#d445ff"/><path d="M160 164q22 26 0 40-22-14 0-40" fill="#d445ff"/></g>
+ </svg>
+ <form id="form" novalidate>
+  <label for="tag">Твой игровой тег Supercell</label>
+  <input id="tag" placeholder="#TAG" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <p class="err" id="err" role="alert"></p>
+  <button>СОЗДАТЬ МОЙ WRAPPED</button>
+ </form>
+ <button class="ghost" id="try">Посмотреть без тега</button>
+ <small>Данные по тегу берутся из API, показатели за всё время. Неофициальный фан-проект, не связан с Supercell.</small>
+</main>
+
+<section class="view" id="load" aria-live="polite">
+ <div class="big" id="pct">0%</div>
+ <progress id="prog" max="100" value="0"></progress>
+ <p id="msg"></p>
+ <small>Без тега откроется демо с выдуманными цифрами.</small>
+</section>
+
+<section class="view" id="story">
+ <div class="bars" id="bars"></div>
+ <div id="slide"></div>
+ <div class="row"><button class="ghost" id="prev">Назад</button><button class="ghost" id="pause">Пауза</button><button id="next">Далее</button></div>
+</section>
+
+<section class="view" id="card">
+ <div class="pc" id="pc"></div>
+ <button id="share">Поделиться</button>
+ <button class="ghost" id="again">Смотреть ещё раз</button>
+ <button class="ghost" id="back">Другой тег</button>
+ <p id="note" role="status"></p>
+</section>
+
+<script>
+// Слой данных. Секретный ключ здесь не хранится: он нужен только серверу.
+const demo = tag => ({tag, name:'Demo Player', battles:1284, wins:702, crowns:1893, three:218,
+  months:[90,85,168,110,102,95,88,120,105,115,100,106],
+  cards:[['Всадник на кабане',812],['Огненный шар',764],['Бревно',690]],
+  elixir:'3,4', streak:14, from:6200, to:7840, donated:4512, clan:'DEMO Clan', war:96});
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function adapt({player:q,battles:log}){
+  const n=v=>Number(v)||0, deck=q.currentDeck||[], cost=deck.map(c=>c.elixirCost).filter(Boolean);
+  const r={real:true,name:esc(q.name),tag:esc(q.tag),battles:n(q.battleCount),wins:n(q.wins),losses:n(q.losses),three:n(q.threeCrownWins),
+    to:n(q.trophies),best:n(q.bestTrophies),donated:n(q.totalDonations),clan:esc(q.clan?.name||'Без клана'),
+    fav:esc(q.currentFavouriteCard?.name||'нет данных'),deck:deck.map(c=>esc(c.name)),
+    avg:cost.length?cost.reduce((x,y)=>x+y,0)/cost.length:0,n:0,w:0,l:0,dr:0,streak:0};
+  const used={}; let run=0;
+  for(const m of log||[]){
+    const me=m.team?.find(t=>t.tag===q.tag)||m.team?.[0], op=m.opponent?.[0]; if(!me||!op)continue;
+    r.n++; const diff=n(me.crowns)-n(op.crowns);
+    if(diff>0){r.w++;r.streak=Math.max(r.streak,++run)}else{run=0;diff<0?r.l++:r.dr++}
+    for(const c of me.cards||[])used[c.name]=(used[c.name]||0)+1;
+  }
+  const top=Object.entries(used).sort((x,y)=>y[1]-x[1])[0];
+  r.top=top?esc(top[0]):'нет данных'; r.topN=top?top[1]:0;
+  r.elixir=r.avg?r.avg.toFixed(1).replace('.',','):'—';
+  r.style=!r.avg?'Боец арены':r.avg<3.3?'Быстрый циклер':r.avg<=4?'Неудержимый штурмовик':'Тяжеловес';
+  return r;
+}
+async function getWrapped(tag){
+  if(tag==='#DEMO') return demo(tag);
+  const res=await fetch('/api/wrapped/'+tag.slice(1)).catch(()=>null);
+  const j=await res?.json().catch(()=>null);
+  if(!res?.ok||!j) throw new Error(j?.error||'Сервер не отвечает. Попробуй через минуту.');
+  return adapt(j);
+}
+
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('ru-RU');
+let d, i=0, timer;
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));scrollTo(0,0)}
+
+const h=t=>`<h2>${t}</h2>`, p=t=>`<p>${t}</p>`;
+const big=(n,s='')=>`<div class="big gold" data-n="${n}" data-s="${s}">${fmt(n)}${s}</div>`;
+const text=t=>`<div class="big gold" style="font-size:clamp(34px,11vw,54px)">${t}</div>`;
+const realSlides=()=>{const t=d.wins+d.losses, rate=t?Math.round(d.wins/t*100):0;return [
+ h('Твоя арена в цифрах')+text(d.name)+p(d.tag),
+ h('Всего боёв')+big(d.battles)+p('За всё время.'),
+ h('Побед')+big(d.wins)+p(`${rate}% от побед и поражений.`),
+ h('Поражений')+big(d.losses)+p('И после каждого ты возвращался.'),
+ h('Побед на три короны')+big(d.three),
+ h('Трофеи сейчас')+big(d.to),
+ h('Твой рекорд')+big(d.best)+p('трофеев.'),
+ h('Любимая карта')+text(d.fav),
+ h('Твоя колода сейчас')+`<ol>${d.deck.map(c=>`<li>${c}</li>`).join('')}</ol>`,
+ h('Средняя цена колоды')+text(d.elixir+' эликсира'),
+ h('Карт подарено')+big(d.donated),
+ h('Твой клан')+text(d.clan),
+ h('Недавние бои')+big(d.n)+p(`Побед: ${d.w}, поражений: ${d.l}, ничьих: ${d.dr}.`),
+ h('Чаще всего в недавних боях')+text(d.top)+p(`Боёв с этой картой: ${d.topN}.`),
+ h('Твой стиль')+text(d.style)+p(`Лучшая серия в недавних боях: ${d.streak}.`)+'<button id="finish">Открыть мою карточку</button>'
+]};
+const slides=()=>{if(d.real)return realSlides();const rate=(d.wins/d.battles*100).toFixed(1).replace('.',',');return [
+ h('Твой 2026 на арене')+text(d.name)+p(d.tag+'. Демонстрационная история из 15 слайдов.'),
+ h('Ты выходил на арену')+big(d.battles)+p('боёв за год. Это примерно 4 боя каждый день.'),
+ h('Из них победных')+big(d.wins)+p(`Процент побед: ${rate}%`),
+ h('Корон собрано')+big(d.crowns)+p('Хватит на очень большую сокровищницу.'),
+ h('Разгромы на три короны')+big(d.three)+p('Соперники это запомнили.'),
+ h('Самый жаркий месяц')+text('Март')+`<div class="chart" aria-label="Бои по месяцам">${d.months.map((v,k)=>`<b class="${k==2?'top':''}" style="height:${v/1.68}%">${'ЯФМАМИИАСОНД'[k]}</b>`).join('')}</div>`+p('168 боёв за 31 день.'),
+ h('Твоя главная карта')+text(d.cards[0][0])+p(`Она была в твоей колоде в ${d.cards[0][1]} боях.`),
+ h('Три верных спутника')+`<ol>${d.cards.map((c,k)=>`<li><span>${k+1}. ${c[0]}</span><b class="gold">${c[1]}</b></li>`).join('')}</ol>`,
+ h('Средняя стоимость колоды')+text(d.elixir+' эликсира')+p('Быстро, но не безрассудно.'),
+ h('Твоё время')+text('21:00–00:00')+p('Чаще всего ты играл вечером. Ещё один бой и спать, да?'),
+ h('Лучшая серия побед')+big(d.streak)+p('подряд. В эти минуты арена была твоей.'),
+ h('Путь по трофеям')+big(d.to)+p(`Старт года: ${fmt(d.from)}. Прирост: +${fmt(d.to-d.from)}.`),
+ h('Щедрость')+big(d.donated)+p('карт подарено соклановцам.'),
+ h('Твой клан')+text(d.clan)+p(`${d.war} клановых боёв с твоим участием.`),
+ h('Твой стиль игры')+text('Неудержимый штурмовик')+p('Давишь быстро и не даёшь сопернику передохнуть.')+'<button id="finish">Открыть мою карточку</button>'
+]};
+
+const themes=['#7b2ff7,#1b0b45','#1d6bff,#160b45','#8a5200,#2a0f4f','#b0268f,#1a1466'];
+function go(n){
+ const all=slides(); if(n>=all.length) return card();
+ i=Math.max(0,n); cancelAnimationFrame(timer);
+ $('story').style.background=`linear-gradient(165deg,${themes[i%4]})`;
+ $('story').classList.remove('paused'); $('pause').textContent='Пауза';
+ $('bars').innerHTML=all.map((_,k)=>`<i class="${k<i?'done':k==i?'now':''}"></i>`).join('');
+ $('slide').innerHTML=all[i]; $('slide').scrollTop=0;
+ const el=$('slide').querySelector('[data-n]');
+ if(el){const t0=performance.now();(function tick(t){const k=Math.min(1,Math.max(0,t-t0)/900);el.textContent=fmt(Math.round(el.dataset.n*(1-(1-k)**3)))+el.dataset.s;if(k<1)timer=requestAnimationFrame(tick)})(t0)}
+}
+function card(){
+ const rate=Math.round(d.wins/((d.real?d.wins+d.losses:d.battles)||1)*100);
+ $('pc').innerHTML=`<small>Clash Royale Wrapped 2026${d.real?', за всё время':', DEMO'}</small><h2>${d.name}</h2><p>${d.tag}</p><div class="grid">${[[fmt(d.battles),'боёв'],[rate+'%','побед'],d.real?[fmt(d.three),'три короны']:[fmt(d.crowns),'корон'],d.real?[fmt(d.best),'рекорд']:[d.streak,'побед подряд'],[fmt(d.to),'трофеев'],[fmt(d.donated),'карт подарено']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div><p>Любимая карта: ${d.real?d.fav:d.cards[0][0]}</p><h2 class="gold" style="font-size:21px;margin-top:12px">${d.real?d.style:'Неудержимый штурмовик'}</h2>`;
+ $('note').textContent=''; show('card');
+}
+async function start(tag){
+ show('load'); $('pct').textContent='0%'; $('prog').value=0; $('msg').textContent='Запрашиваем данные. Сервер может просыпаться около минуты.'; const msgs=['Поднимаем мосты…','Считаем короны…','Копим эликсир…','Собираем твою историю…'];
+ try{d=await getWrapped(tag)}catch(e){show('home');$('err').textContent=e.message;return}
+ document.querySelector('.demo').hidden=!!d.real;
+ let n=0;(function step(){n+=2;$('pct').textContent=n+'%';$('prog').value=n;$('msg').textContent=msgs[Math.min(3,n/25|0)];
+  if(n<100)setTimeout(step,50);else{show('story');go(0)}})();
+}
+$('form').onsubmit=e=>{e.preventDefault();
+ const t=$('tag').value.trim().toUpperCase().replace(/^#/,'').replace(/O/g,'0');
+ if(!/^[0289PYLQGRJCUV]{3,12}$/.test(t)){$('err').textContent='Проверь тег: от 3 символов из набора 0289PYLQGRJCUV.';return}
+ $('err').textContent=''; start('#'+t)};
+$('try').onclick=()=>start('#DEMO');
+$('next').onclick=()=>go(i+1); $('prev').onclick=()=>go(i-1);
+$('pause').onclick=()=>$('pause').textContent=$('story').classList.toggle('paused')?'Играть':'Пауза';
+$('bars').addEventListener('animationend',()=>go(i+1));
+let x0=null;
+$('slide').onpointerdown=e=>x0=e.clientX;
+$('slide').onpointercancel=()=>x0=null;
+$('slide').onpointerup=e=>{if(x0===null||e.target.closest('button'))return;const dx=e.clientX-x0;x0=null;
+ if(Math.abs(dx)>50)go(i+(dx<0?1:-1));else go(i+(e.clientX<innerWidth*.35?-1:1))};
+$('slide').onclick=e=>{if(e.target.id==='finish')card()};
+addEventListener('keydown',e=>{if(!$('story').classList.contains('on'))return;if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+$('again').onclick=()=>{show('story');go(0)};
+$('back').onclick=()=>show('home');
+$('share').onclick=async()=>{const s=`Мой Clash Royale Wrapped${d.real?'':' (DEMO)'}: боёв ${d.battles}, побед ${d.wins}.`;
+ try{if(navigator.share)await navigator.share({text:s});else{await navigator.clipboard.writeText(s);$('note').textContent='Текст скопирован.'}}
+ catch(e){if(e.name!=='AbortError')$('note').textContent='Сделай скриншот карточки или скопируй: '+s}};
+</script>
+</body>
+</html>
