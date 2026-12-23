@@ -21,10 +21,28 @@ async function cr(path) {
   return r.json();
 }
 
+// копим бои 2026, чтобы их было больше, чем в одном журнале
+const FILE = __dirname + '/history.json';
+let history = {};
+try { history = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch {}
+function remember(tag, log) {
+  const all = new Map([...(history[tag] || []), ...log].map(b => [b.battleTime, b]));
+  history[tag] = [...all.values()]
+    .filter(b => String(b.battleTime).startsWith('2026'))
+    .sort((a, b) => b.battleTime.localeCompare(a.battleTime));
+  fs.writeFile(FILE, JSON.stringify(history), () => {});
+  return history[tag];
+}
+let cards;
+
 http.createServer(async (req, res) => {
   if (req.url === '/') {
     return fs.readFile(__dirname + '/index.html', (err, html) =>
       err ? send(res, 404, { error: 'Нет index.html' }) : send(res, 200, html, 'text/html'));
+  }
+  if (req.url === '/api/cards') {
+    try { cards ||= await cr('/cards'); return send(res, 200, cards); }
+    catch { return send(res, 502, { error: 'Нет карт' }); }
   }
   const m = req.url.match(/^\/api\/wrapped\/([0289PYLQGRJCUV]{3,12})$/);
   if (!m) return send(res, 404, { error: 'Не найдено' });
@@ -39,7 +57,7 @@ http.createServer(async (req, res) => {
       cr(`/players/%23${tag}`),
       cr(`/players/%23${tag}/battlelog`),
     ]);
-    const data = { isDemo: false, player, battles };
+    const data = { isDemo: false, player, battles: remember(tag, battles) };
     cache.set(tag, { at: Date.now(), data });
     send(res, 200, data);
   } catch (e) {
