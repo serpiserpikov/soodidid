@@ -61,10 +61,27 @@ li{display:flex;justify-content:space-between;gap:12px;background:#0000003d;padd
 .grid div{background:#ffffff14;border-radius:14px;padding:12px}
 .grid b{display:block;font:900 24px Unbounded,sans-serif;color:var(--gold)}
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+.cimg{display:block;width:min(52%,200px);margin:auto;filter:drop-shadow(0 0 28px #ffc83d99);animation:flip .9s both,float 3s 1s ease-in-out infinite}
+@keyframes flip{from{transform:perspective(600px) rotateY(180deg) scale(.4)}}
+.deck{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.deck img{width:100%;animation:up .6s both}
+.ring{width:190px;height:190px;border-radius:50%;margin:auto;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--v)*1%),#ffffff22 0)}
+.ring b{width:150px;height:150px;border-radius:50%;background:#1b0b45;display:grid;place-items:center;font:900 38px Unbounded,sans-serif}
+.pick{display:flex;gap:8px}
+.pick button{background:#ffffff1f;color:#fff;padding:8px;font-size:12px}
+.pick img{width:100%}
+.pick .yes{background:#1f9d57}.pick .no{opacity:.35}
+#fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:8}
+#fx i{position:absolute;bottom:-20px;width:12px;height:12px;border-radius:0 50% 50% 50%;background:#d445ff;opacity:.35;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) rotate(405deg)}}
+#fx .conf{top:-20px;bottom:auto;width:8px;height:14px;border-radius:2px;opacity:1;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){#fx{display:none}}
 </style>
 </head>
 <body>
 <div class="demo">DEMO</div>
+<div id="fx" aria-hidden="true"></div>
 
 <main class="view on" id="home">
  <h1>CLASH ROYALE <span>WRAPPED 2026</span></h1>
@@ -82,7 +99,7 @@ li{display:flex;justify-content:space-between;gap:12px;background:#0000003d;padd
   <button>СОЗДАТЬ МОЙ WRAPPED</button>
  </form>
  <button class="ghost" id="try">Посмотреть без тега</button>
- <small>Данные по тегу берутся из API, показатели за всё время. Неофициальный фан-проект, не связан с Supercell.</small>
+ <small>Данные по тегу берутся из API, показатели за всё время. Неофициальный фан-проект, не одобрен Supercell. <a href="https://supercell.com/en/fan-content-policy/" style="color:inherit">Правила фан-контента Supercell</a>.</small>
 </main>
 
 <section class="view" id="load" aria-live="polite">
@@ -113,6 +130,8 @@ const demo = tag => ({tag, name:'Demo Player', battles:1284, wins:702, crowns:18
   cards:[['Всадник на кабане',812],['Огненный шар',764],['Бревно',690]],
   elixir:'3,4', streak:14, from:6200, to:7840, donated:4512, clan:'DEMO Clan', war:96});
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pic=c=>{const u=c?.iconUrls?.medium||'';return u.startsWith('https://api-assets.clashroyale.com/')?esc(u):''};
+const img=(u,a,c='cimg')=>u?`<img class="${c}" src="${u}" alt="${a}">`:'';
 function adapt({player:q,battles:log}){
   const n=v=>Number(v)||0, deck=q.currentDeck||[], cost=deck.map(c=>c.elixirCost).filter(Boolean);
   const r={real:true,name:esc(q.name),tag:esc(q.tag),battles:n(q.battleCount),wins:n(q.wins),losses:n(q.losses),three:n(q.threeCrownWins),
@@ -124,10 +143,12 @@ function adapt({player:q,battles:log}){
     const me=m.team?.find(t=>t.tag===q.tag)||m.team?.[0], op=m.opponent?.[0]; if(!me||!op)continue;
     r.n++; const diff=n(me.crowns)-n(op.crowns);
     if(diff>0){r.w++;r.streak=Math.max(r.streak,++run)}else{run=0;diff<0?r.l++:r.dr++}
-    for(const c of me.cards||[])used[c.name]=(used[c.name]||0)+1;
+    for(const c of me.cards||[]){const u=used[c.name]||=[0,pic(c)];u[0]++}
   }
-  const top=Object.entries(used).sort((x,y)=>y[1]-x[1])[0];
-  r.top=top?esc(top[0]):'нет данных'; r.topN=top?top[1]:0;
+  const top=Object.entries(used).sort((x,y)=>y[1][0]-x[1][0])[0];
+  r.top=top?esc(top[0]):'нет данных'; r.topN=top?top[1][0]:0; r.topImg=top?top[1][1]:''; r.favImg=pic(q.currentFavouriteCard); r.deckImg=deck.map(pic);
+  const others=Object.entries(used).filter(e=>e[0]!==top?.[0]).sort(()=>Math.random()-.5).slice(0,2);
+  r.opts=top&&others.length==2?[[r.top,r.topImg,1],...others.map(e=>[esc(e[0]),e[1][1],0])].sort(()=>Math.random()-.5):null;
   r.elixir=r.avg?r.avg.toFixed(1).replace('.',','):'—';
   r.style=!r.avg?'Боец арены':r.avg<3.3?'Быстрый циклер':r.avg<=4?'Неудержимый штурмовик':'Тяжеловес';
   return r;
@@ -150,18 +171,18 @@ const text=t=>`<div class="big gold" style="font-size:clamp(34px,11vw,54px)">${t
 const realSlides=()=>{const t=d.wins+d.losses, rate=t?Math.round(d.wins/t*100):0;return [
  h('Твоя арена в цифрах')+text(d.name)+p(d.tag),
  h('Всего боёв')+big(d.battles)+p('За всё время.'),
- h('Побед')+big(d.wins)+p(`${rate}% от побед и поражений.`),
- h('Поражений')+big(d.losses)+p('И после каждого ты возвращался.'),
+ h('Твой процент побед')+`<div class="ring" style="--v:${rate}"><b>${rate}%</b></div>`+p(`Побед: ${fmt(d.wins)}, поражений: ${fmt(d.losses)}.`),
  h('Побед на три короны')+big(d.three),
  h('Трофеи сейчас')+big(d.to),
  h('Твой рекорд')+big(d.best)+p('трофеев.'),
- h('Любимая карта')+text(d.fav),
- h('Твоя колода сейчас')+`<ol>${d.deck.map(c=>`<li>${c}</li>`).join('')}</ol>`,
+ h('Любимая карта')+img(d.favImg,d.fav)+text(d.fav),
+ h('Твоя колода сейчас')+`<div class="deck">${d.deck.map((c,k)=>img(d.deckImg[k],c,'')).join('')}</div>`,
  h('Средняя цена колоды')+text(d.elixir+' эликсира'),
  h('Карт подарено')+big(d.donated),
  h('Твой клан')+text(d.clan),
  h('Недавние бои')+big(d.n)+p(`Побед: ${d.w}, поражений: ${d.l}, ничьих: ${d.dr}.`),
- h('Чаще всего в недавних боях')+text(d.top)+p(`Боёв с этой картой: ${d.topN}.`),
+ d.opts?h('Угадай: какую карту ты брал чаще всего?')+`<div class="pick" data-game>${d.opts.map(o=>`<button data-ok="${o[2]}">${img(o[1],'','')}${o[0]}</button>`).join('')}</div>`+'<p id="ans" role="status">Выбери карту.</p>':h('Твои недавние бои')+p('Для мини-игры пока мало карт.'),
+ h('Чаще всего в недавних боях')+img(d.topImg,d.top)+text(d.top)+p(`Боёв с этой картой: ${d.topN}.`),
  h('Твой стиль')+text(d.style)+p(`Лучшая серия в недавних боях: ${d.streak}.`)+'<button id="finish">Открыть мою карточку</button>'
 ]};
 const slides=()=>{if(d.real)return realSlides();const rate=(d.wins/d.battles*100).toFixed(1).replace('.',',');return [
@@ -190,14 +211,19 @@ function go(n){
  $('story').classList.remove('paused'); $('pause').textContent='Пауза';
  $('bars').innerHTML=all.map((_,k)=>`<i class="${k<i?'done':k==i?'now':''}"></i>`).join('');
  $('slide').innerHTML=all[i]; $('slide').scrollTop=0;
+ if($('slide').querySelector('[data-game]')){$('story').classList.add('paused');$('pause').textContent='Играть'}
  const el=$('slide').querySelector('[data-n]');
  if(el){const t0=performance.now();(function tick(t){const k=Math.min(1,Math.max(0,t-t0)/900);el.textContent=fmt(Math.round(el.dataset.n*(1-(1-k)**3)))+el.dataset.s;if(k<1)timer=requestAnimationFrame(tick)})(t0)}
 }
 function card(){
  const rate=Math.round(d.wins/((d.real?d.wins+d.losses:d.battles)||1)*100);
  $('pc').innerHTML=`<small>Clash Royale Wrapped 2026${d.real?', за всё время':', DEMO'}</small><h2>${d.name}</h2><p>${d.tag}</p><div class="grid">${[[fmt(d.battles),'боёв'],[rate+'%','побед'],d.real?[fmt(d.three),'три короны']:[fmt(d.crowns),'корон'],d.real?[fmt(d.best),'рекорд']:[d.streak,'побед подряд'],[fmt(d.to),'трофеев'],[fmt(d.donated),'карт подарено']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div><p>Любимая карта: ${d.real?d.fav:d.cards[0][0]}</p><h2 class="gold" style="font-size:21px;margin-top:12px">${d.real?d.style:'Неудержимый штурмовик'}</h2>`;
- $('note').textContent=''; show('card');
+ if(d.real)$('pc').insertAdjacentHTML('beforeend',`<div class="deck" style="margin-top:14px">${d.deck.map((c,k)=>img(d.deckImg[k],c,'')).join('')}</div>`);
+ $('note').textContent=''; show('card'); boom();
 }
+function spark(cls,css){const e=document.createElement('i');e.className=cls;e.style.cssText=css;$('fx').append(e);return e}
+for(let k=0;k<14;k++)spark('',`left:${Math.random()*100}%;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*9}s`);
+function boom(){for(let k=0;k<60;k++){const e=spark('conf',`left:${Math.random()*100}%;animation-delay:${Math.random()*.6}s;background:hsl(${[45,265,215,320][k%4]} 90% 60%)`);setTimeout(()=>e.remove(),3400)}}
 async function start(tag){
  show('load'); $('pct').textContent='0%'; $('prog').value=0; $('msg').textContent='Запрашиваем данные. Сервер может просыпаться около минуты.'; const msgs=['Поднимаем мосты…','Считаем короны…','Копим эликсир…','Собираем твою историю…'];
  try{d=await getWrapped(tag)}catch(e){show('home');$('err').textContent=e.message;return}
@@ -218,7 +244,10 @@ $('slide').onpointerdown=e=>x0=e.clientX;
 $('slide').onpointercancel=()=>x0=null;
 $('slide').onpointerup=e=>{if(x0===null||e.target.closest('button'))return;const dx=e.clientX-x0;x0=null;
  if(Math.abs(dx)>50)go(i+(dx<0?1:-1));else go(i+(e.clientX<innerWidth*.35?-1:1))};
-$('slide').onclick=e=>{if(e.target.id==='finish')card()};
+$('slide').onclick=e=>{const b=e.target.closest('[data-ok]');
+ if(b){b.parentNode.querySelectorAll('button').forEach(x=>{x.className=x.dataset.ok==='1'?'yes':'no';x.disabled=true});
+  if(b.dataset.ok==='1'){$('ans').textContent='Точно! Ты знаешь свою колоду.';boom()}else $('ans').textContent='Мимо. Верная карта подсвечена зелёным.';return}
+ if(e.target.id==='finish')card()};
 addEventListener('keydown',e=>{if(!$('story').classList.contains('on'))return;if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
 $('again').onclick=()=>{show('story');go(0)};
 $('back').onclick=()=>show('home');
